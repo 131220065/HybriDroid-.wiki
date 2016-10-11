@@ -6,27 +6,19 @@
 	
 	Apache Cordova（原来的PhoneGap）
 
-	简化了开发成本，但增加了开发难度（静态语言java和动态语言js之
-
-间的交互），且不可信的js代码可能通过本土代码达到特定设备的特性，可能
-
-受到安全攻击。
+	简化了开发成本，但增加了开发难度（静态语言java和动态语言js之间的交互），且不可信的js代码可能通过本土代码达到特定设备的特性，可能受到安全攻击。
 
 	HybriDroid，一个静态分析框架for安卓混合app。
 	互操作机制（java和js）
 
 	安卓文档都没有清楚地指出java和js的语义关系。
 
-	设计和实现了一个静态分析框架，通过构建调用图for java和js，通
-
-过动态指针分析。
+	设计和实现了一个静态分析框架，通过构建调用图for java和js，通过动态指针分析。
 	
 	实现建立在WALA基础之上，一个开源分析框架for java和js。
 
 	提供了两个工具：一个bug检测工具，和一个污点分析工具。
-	我们的经验评估显示这两个工具实际上在之前发现的现实世界中的混
-
-合安卓app上无法使用，缺少一些通过广泛使用广告平台的一些信息。
+	我们的经验评估显示这两个工具实际上在之前发现的现实世界中的混合安卓app上无法使用，缺少一些通过广泛使用广告平台的一些信息。
 
 	这个文章做出的贡献：
 		
@@ -34,9 +26,7 @@
 	
 		拿出了HybriDroid，一个开源静态分析框架for混合安卓
 
-		使用HybriDroid开发了实际的工具，检测之前在现实世界谷
-
-歌商店中混合安卓暴露的bug
+		使用HybriDroid开发了实际的工具，检测之前在现实世界谷歌商店中混合安卓暴露的bug
 
 
 HybriDroid is available at https://githubcom/wala/WALA
@@ -46,22 +36,16 @@ HybriDroid is available at https://githubcom/wala/WALA
 
 2.1 安卓混合app语义
 
-	一个安卓app由可单独调用的app元素组成。一个Activity是一个用过
-
-一个用户接口表示一个单屏幕的app元素。
+	一个安卓app由可单独调用的app元素组成。一个Activity是一个用过一个用户接口表示一个单屏幕的app元素。
 
 	WebView基于谷歌浏览器开源项目。
 
 	区分在线web页面和那些本地web页面：http:// https:// file:///
 
 
-	一个WebView在它自己的线程上跑来加载一个web页面；它执行页面上
+	一个WebView在它自己的线程上跑来加载一个web页面；它执行页面上的js是用java代码来异步执行。
 
-的js是用java代码来异步执行。
-
-	java代码可以访问WebView的状态，通过调用回调函数，实现在
-
-WebViewClient和WebChromeClient类中的。
+	java代码可以访问WebView的状态，通过调用回调函数，实现在WebViewClient和WebChromeClient类中的。
 
 	WebViewClient提供的回调函数在影响呈现的内容的事件发生时调用
 
@@ -70,70 +54,44 @@ WebViewClient和WebChromeClient类中的。
 	
 2.2 js从java的执行
 
-	在安卓混合app中，java启动了与js之间的互操作性。像js eval函数
+	在安卓混合app中，java启动了与js之间的互操作性。像js eval函数从一个string创建代码并在运行时评估生成的代码一样，WebView这个类提供了从java string中创建js代码并在js环境中运行的方法。
 
-从一个string创建代码并在运行时评估生成的代码一样，WebView这个类提供了
-
-从java string中创建js代码并在js环境中运行的方法。
-
-	WebView类提供了两个这样的方法：loadUrl 和 evaluateJavascript
-
-。
+	WebView类提供了两个这样的方法：loadUrl 和 evaluateJavascript。
 	
-	loadUrl不仅加载一个页面，而且执行js代码。如果它的参数
+	loadUrl不仅加载一个页面，而且执行js代码。如果它的参数以"javascript:"开头，这个方法就会参数当做js执行。
 
-以"javascript:"开头，这个方法就会参数当做js执行。
-
-	类似的，evaluateJavascript从它的第一个参数创建js代码，并执行
-
-js，并用js执行结果调用它的第二个回调参数。
+	类似的，evaluateJavascript从它的第一个参数创建js代码，并执行js，并用js执行结果调用它的第二个回调参数。
 
 
 
 2.3 java和js之间的交互
 
-	java和js之间的通信能力使js能访问特定平台的信息。安卓提供了两
-
-种java和js通信的方式：回调函数方式和桥方式
+	java和js之间的通信能力使js能访问特定平台的信息。安卓提供了两种java和js通信的方式：回调函数方式和桥方式
 
 	
 	回调函数方式：
 	
-	WebViewClient和WebChromeClient提供的回调函数来进行java和js之
+	WebViewClient和WebChromeClient提供的回调函数来进行java和js之间的通信。
 
-间的通信。
-
-	开发者首先选择特定的事件用来交互的，然后重写回调函数。然后js
-
-可以调用事件来调用java的回调函数，并传递一些信息给java作为参数。
+	开发者首先选择特定的事件用来交互的，然后重写回调函数。然后js可以调用事件来调用java的回调函数，并传递一些信息给java作为参数。
 
 
 	桥交流方式：
 
 	支持java和js之间直接交流，而不是利用那些其他目的的回调函数。
 
-	桥交流机制中，java代码向一个WebView的js环境注入一个对象，js代
+	桥交流机制中，java代码向一个WebView的js环境注入一个对象，js代码在WebView上直接调用java对象的方法。
 
-码在WebView上直接调用java对象的方法。
-
-	WebView类的addJavascriptInterface方法注入它的第一个java对象参
-
-数到js环境，用第二个参数作为注入的java对象的js名称。然后，js代码可以
-
-调用注入对象里地方法。
+	WebView类的addJavascriptInterface方法注入它的第一个java对象参数到js环境，用第二个参数作为注入的java对象的js名称。然后，js代码可以调用注入对象里地方法。
 
 	桥交流机制不允许js访问注入对象的字段。
 
 	桥交流机制中注入的java对象在WebView中是全局的。
 
-	既然addJavascriptInterface方法使js控制java环境，那么就可能打
-
-开安全漏洞的大门。
+	既然addJavascriptInterface方法使js控制java环境，那么就可能打开安全漏洞的大门。
 	官方也指明要小心使用这个方法，有风险。
 
-	因此，从android17开始，js代码只能访问有JavascriptInterface 
-
-annotation的public方法。
+	因此，从android17开始，js代码只能访问有JavascriptInterface annotation的public方法。
 
 	此篇论文重点在桥交流机制。
 
@@ -155,41 +113,19 @@ annotation的public方法。
 
 3.3 桥交流中的函数调用
 
-	安卓系统并不维护桥方法到java方法之间的映射。因此，当调用桥方
-
-法时，安卓混合机制找到一个目标java方法，使用java反射机制通过桥方法的
-
-名称找到：
-	1.检查一个给定的接收器对象是否是一个桥对象，如果不是，就抛出
-
-NonInjectedReceiver异常
-	2.找到一个桥方法名称的java方法列表（通过反射机制），如果列表
-
-为空，抛出MethodNotFound异常
-	3.找到一个目标java函数，从函数列表中，用参数个数找到。如果没
-
-有匹配的函数，抛出MethodNotFound异常，如果多个函数被匹配到，从它们之
-
-间选一个。
+	安卓系统并不维护桥方法到java方法之间的映射。因此，当调用桥方法时，安卓混合机制找到一个目标java方法，使用java反射机制通过桥方法的名称找到：
+	1.检查一个给定的接收器对象是否是一个桥对象，如果不是，就抛出NonInjectedReceiver异常
+	2.找到一个桥方法名称的java方法列表（通过反射机制），如果列表为空，抛出MethodNotFound异常
+	3.找到一个目标java函数，从函数列表中，用参数个数找到。如果没有匹配的函数，抛出MethodNotFound异常，如果多个函数被匹配到，从它们之间选一个。
 	4.转换js参数到java值
-	5.调用目标java函数，用与接收器相当的注入对象作为this对象，和
-
-转换的参数值
-	6.转换java方法结果值到它的相当的js值，并返回转换的js值到js环
-
-境。
+	5.调用目标java函数，用与接收器相当的注入对象作为this对象，和转换的参数值
+	6.转换java方法结果值到它的相当的js值，并返回转换的js值到js环境。
 
 	
-	注意桥方法支持部分过载。java支持同样函数名，不同参数数量或相
-
-同参数数量但不同参数类型和顺序，但js不支持。js是最后一个重写之前的所
-
-有函数。
+	注意桥方法支持部分过载。java支持同样函数名，不同参数数量或相同参数数量但不同参数类型和顺序，但js不支持。js是最后一个重写之前的所有函数。
 	桥方法仅支持不同参数数量的情形。
 
-	一个有趣的点是，桥方法仅维护他的java方法的名称，而没有类的信
-
-息，故可能产生不符合直觉的结果。
+	一个有趣的点是，桥方法仅维护他的java方法的名称，而没有类的信息，故可能产生不符合直觉的结果。
 
 	桥方法不能赋值给桥对象的属性？
 
@@ -209,9 +145,7 @@ NonInjectedReceiver异常
 
 	方法：分别分析；同时分析所有
 
-	因为一个page可以通过影响java环境影响另一个page，所以采用同时
-
-分析所有js环境的方法。
+	因为一个page可以通过影响java环境影响另一个page，所以采用同时分析所有js环境的方法。
 
 4.2 动态获得的源代码
 
@@ -238,26 +172,45 @@ NonInjectedReceiver异常
 
 5. HybriDroid 分析框架
 
-	两个用HybriDroid的样例工具：一个bug detector和一个taint 
-
-analyzer
+	两个用HybriDroid的样例工具：一个bug detector和一个taint analyzer
 
 5.1 HybriDroid的架构
 
 	WALA的扩展，流迟钝和上下文敏感的分析。
 
-	String Analyzer输入apk包，提取loadUrl的参数：先建立依赖图，用
-
-一个向后切片的方法。然后用依赖图定点交互计算loadUrl参数的值。
+	String Analyzer输入apk包，提取loadUrl的参数：先建立依赖图，用一个向后切片的方法。然后用依赖图定点交互计算loadUrl参数的值。
 
 
 5.2 bug detector
 
-	没有完整、彻底的IDEfor混合安卓开发，且bugs发生时，不会反常终
-
-止，所以难catch。
+	没有完整、彻底的IDEfor混合安卓开发，且bugs发生时，不会反常终止，所以难catch。
 
 	可以找出四种bug：
-	MethodNotFound, TypeOverloadedBridgeMethod, 
+	MethodNotFound, TypeOverloadedBridgeMethod, NotCompatibleTypeConversion, MethodNotExecuted
 
-NotCompatibleTypeConversion, MethodNotExecuted
+5.3 Taint Analyzer
+
+	跟踪数据和控制流在桥交流中。
+
+	Taint Policy（污点策略）：
+	根据java，js和桥交流的语义值传播来传播污点信息。
+	join the taint information of all their elements（一个数组元素是污点，则将整个数组考虑成污点）
+
+	Sources and Sinks（来源和污水池）：
+	可能跨语言界限。
+	可能跨app界限。
+	
+	Android-Specific Additional Control Flows：
+	1.为了支持更多元素之间的流，加了所有activity start method调用
+	2.支持更多在不同app之间的元素流，对每个activity，添加了从startActivityForResult到它的onActivityResult的边。
+	Class Hierarchy Analysis。。
+
+5.4 讨论
+
+	String Analyzer还可以提升，HybriDroid不局限于特定的String Analyzer。
+
+	WebView回调的支持。
+
+	安卓java和js分析。WALA是流迟钝的，且不支持大量的DOM建模。
+
+6. 评估
