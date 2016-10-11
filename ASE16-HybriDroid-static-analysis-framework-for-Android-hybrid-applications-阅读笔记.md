@@ -96,7 +96,7 @@ HybriDroid is available at https://githubcom/wala/WALA
 	此篇论文重点在桥交流机制。
 
 
-3. 桥交流机制
+3.桥交流机制
 
 3.1 桥对象（js环境中的注入对象）的初始化
 
@@ -135,7 +135,7 @@ HybriDroid is available at https://githubcom/wala/WALA
 
 	java桥方法返回array类型，js识别为undefined
 
-4. 安卓混合app静态分析的挑战
+4.安卓混合app静态分析的挑战
 
 	此篇论文关注于桥交流中的静态分析
 
@@ -170,7 +170,7 @@ HybriDroid is available at https://githubcom/wala/WALA
 
 	用apktool反编译，在AndroidManifest.xml中提取安卓版本信息。
 
-5. HybriDroid 分析框架
+5.HybriDroid 分析框架
 
 	两个用HybriDroid的样例工具：一个bug detector和一个taint analyzer
 
@@ -213,4 +213,30 @@ HybriDroid is available at https://githubcom/wala/WALA
 
 	安卓java和js分析。WALA是流迟钝的，且不支持大量的DOM建模。
 
-6. 评估
+6.评估
+	
+	
+
+	
+
+	
+
+
+
+
+
+	
+	
+
+	
+	
+	
+
+	
+
+	
+
+	
+
+	
+	
