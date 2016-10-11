@@ -215,28 +215,8 @@ HybriDroid is available at https://githubcom/wala/WALA
 
 6.评估
 	
-	
+	展示HybriDroid的用处
 
-	
+6.1 真实世界的bug检测
 
-	
-
-
-
-
-
-	
-	
-
-	
-	
-	
-
-	
-
-	
-
-	
-
-	
 	
