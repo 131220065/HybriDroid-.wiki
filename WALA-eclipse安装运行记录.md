@@ -52,11 +52,11 @@ _`<pluginManagement>`_
     									_`<goal>plugin-source</goal>`_
     								_`</goals>`_
     							_`</pluginExecutionFilter>`_
-    							_**_`<action>`_**_
-    								_**_`<execute>`_**_
-                  						_**_`<runOnIncremental>true</runOnIncremental>`_**_
-                						_**_`</execute>`_**_
-     							_**_`</action>`_**_
+    							**`<action>`**
+    								**`<execute>`**
+                  						**`<runOnIncremental>true</runOnIncremental>`**
+                						**`</execute>`**
+     							**`</action>`**
     						_`</pluginExecution>`_
     					_`</pluginExecutions>`_
     				_`</lifecycleMappingMetadata>`_
