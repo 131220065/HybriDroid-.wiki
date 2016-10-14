@@ -28,42 +28,42 @@ wala github：https://github.com/wala/WALA
 mvn运行成功，但eclipse上出现：
 Plugin execution not covered by lifecycle configuration: org.eclipse.tycho:t
 
-`<build>添加</build>`
-`<pluginManagement>`
-    	`<plugins>`
-    		`<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->`
-    		`<plugin>`
-    			`<groupId>org.eclipse.m2e</groupId>`
-    			`<artifactId>lifecycle-mapping</artifactId>`
-    			`<version>1.0.0</version>`
-    			`<configuration>`
-    				`<lifecycleMappingMetadata>`
-    					`<pluginExecutions>`
-    						`<pluginExecution>`
-    							`<pluginExecutionFilter>`
-    								`<groupId>org.eclipse.tycho</groupId>`
-    								`<artifactId>`
-    									`tycho-source-plugin`
-    								`</artifactId>`
-    								`<versionRange>`
-    									`[0.23.1,)`
-    								`</versionRange>`
-    								`<goals>`
-    									`<goal>plugin-source</goal>`
-    								`</goals>`
-    							`</pluginExecutionFilter>`
-    							# ****`<action>`****
-#     								****`<execute>`****
-#                  						****`<runOnIncremental>true</runOnIncremental>`****
-#                						****`</execute>`****
-#     							****`</action>`****
-    						`</pluginExecution>`
-    					`</pluginExecutions>`
-    				`</lifecycleMappingMetadata>`
-    			`</configuration>`
-    		`</plugin>`
-    	`</plugins>`
-    `</pluginManagement>`
+_`<build>添加</build>`_
+_`<pluginManagement>`_
+    	_`<plugins>`_
+    		_`<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->`_
+    		_`<plugin>`_
+    			_`<groupId>org.eclipse.m2e</groupId>`_
+    			_`<artifactId>lifecycle-mapping</artifactId>`_
+    			_`<version>1.0.0</version>`_
+    			_`<configuration>`_
+    				_`<lifecycleMappingMetadata>`_
+    					_`<pluginExecutions>`_
+    						_`<pluginExecution>`_
+    							_`<pluginExecutionFilter>`_
+    								_`<groupId>org.eclipse.tycho</groupId>`_
+    								_`<artifactId>`_
+    									_`tycho-source-plugin`_
+    								_`</artifactId>`_
+    								_`<versionRange>`_
+    									_`[0.23.1,)`_
+    								_`</versionRange>`_
+    								_`<goals>`_
+    									_`<goal>plugin-source</goal>`_
+    								_`</goals>`_
+    							_`</pluginExecutionFilter>`_
+    							_`<action>`_
+    								_`<execute>`_
+                  						_`<runOnIncremental>true</runOnIncremental>`_
+                						_`</execute>`_
+     							_`</action>`_
+    						_`</pluginExecution>`_
+    					_`</pluginExecutions>`_
+    				_`</lifecycleMappingMetadata>`_
+    			_`</configuration>`_
+    		_`</plugin>`_
+    	_`</plugins>`_
+    _`</pluginManagement>`_
 
 
 文件夹上有叉叉，但文件夹下面木有，则右键-Maven-Update Projects，全选更新即可
