@@ -28,42 +28,42 @@ wala github：https://github.com/wala/WALA
 mvn运行成功，但eclipse上出现：
 Plugin execution not covered by lifecycle configuration: org.eclipse.tycho:t
 
-<build>添加</build>
-<pluginManagement>
-    	<plugins>
-    		<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-    		<plugin>
-    			<groupId>org.eclipse.m2e</groupId>
-    			<artifactId>lifecycle-mapping</artifactId>
-    			<version>1.0.0</version>
-    			<configuration>
-    				<lifecycleMappingMetadata>
-    					<pluginExecutions>
-    						<pluginExecution>
-    							<pluginExecutionFilter>
-    								<groupId>org.eclipse.tycho</groupId>
-    								<artifactId>
-    									tycho-source-plugin
-    								</artifactId>
-    								<versionRange>
-    									[0.23.1,)
-    								</versionRange>
-    								<goals>
-    									<goal>plugin-source</goal>
-    								</goals>
-    							</pluginExecutionFilter>
-    							<action>
-    								<execute>
-                 						<runOnIncremental>true</runOnIncremental>
-               						</execute>
-    							</action>
-    						</pluginExecution>
-    					</pluginExecutions>
-    				</lifecycleMappingMetadata>
-    			</configuration>
-    		</plugin>
-    	</plugins>
-    </pluginManagement>
+`<build>添加</build>`
+`<pluginManagement>`
+    	`<plugins>`
+    		`<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->`
+    		`<plugin>`
+    			`<groupId>org.eclipse.m2e</groupId>`
+    			`<artifactId>lifecycle-mapping</artifactId>`
+    			`<version>1.0.0</version>`
+    			`<configuration>`
+    				`<lifecycleMappingMetadata>`
+    					`<pluginExecutions>`
+    						`<pluginExecution>`
+    							`<pluginExecutionFilter>`
+    								`<groupId>org.eclipse.tycho</groupId>`
+    								`<artifactId>`
+    									`tycho-source-plugin`
+    								`</artifactId>`
+    								`<versionRange>`
+    									`[0.23.1,)`
+    								`</versionRange>`
+    								`<goals>`
+    									`<goal>plugin-source</goal>`
+    								`</goals>`
+    							`</pluginExecutionFilter>`
+    							`<action>`
+    								`<execute>`
+                 						`<runOnIncremental>true</runOnIncremental>`
+               						`</execute>`
+    							`</action>`
+    						`</pluginExecution>`
+    					`</pluginExecutions>`
+    				`</lifecycleMappingMetadata>`
+    			`</configuration>`
+    		`</plugin>`
+    	`</plugins>`
+    `</pluginManagement>`
 
 
 文件夹上有叉叉，但文件夹下面木有，则右键-Maven-Update Projects，全选更新即可
