@@ -52,11 +52,11 @@ Plugin execution not covered by lifecycle configuration: org.eclipse.tycho:t
     									`<goal>plugin-source</goal>`
     								`</goals>`
     							`</pluginExecutionFilter>`
-    							**`<action>`**
-    								**`<execute>`**
-                 						**`<runOnIncremental>true</runOnIncremental>`**
-               						**`</execute>`**
-    							**`</action>`**
+    							# ****`<action>`****
+#     								****`<execute>`****
+#                  						****`<runOnIncremental>true</runOnIncremental>`****
+#                						****`</execute>`****
+#     							****`</action>`****
     						`</pluginExecution>`
     					`</pluginExecutions>`
     				`</lifecycleMappingMetadata>`
