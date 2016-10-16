@@ -2,7 +2,7 @@ wala主页：http://wala.sourceforge.net/wiki/index.php/Main_Page
 wala github：https://github.com/wala/WALA
 
 1.从github上下载zip到本地
-2.下载jdk1.7 jdk1.8 for winx64
+2.下载jdk1.7 jdk1.8 for winx64(有的包比如com.ibm.wala.core.testdata需要用jdk1.8编译）
 3.下载eclipse 64位 Eclipse for RCP and RAP Developers版本（带有插件开发的）
 [注意]java和eclipse必须都是64位或32位的，否则eclipse启动不起
 4.安装maven
