@@ -8,6 +8,7 @@
 
 
 配置：
+
 	在com.ibm.wala.core下，copy dat/wala.properties.sample to dat/wala.properties 编辑dat/wala.properties，设置java_runtime_dir和output_dir两个变量，其中java_runtime_dir是指jre的lib目录,jre1.7貌似才有效
 	
 	在com.ibm.wala.core.tests下，编辑dat/wala.examples.properties 修改pdf reader和Graphviz exe路径，没有则网上下载安装
